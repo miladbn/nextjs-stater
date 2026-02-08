@@ -1,6 +1,7 @@
 import { Noto_Sans_Arabic } from "next/font/google"
 
 import { DirectionProvider } from "@/components/ui/direction"
+import { Providers } from "@/lib/providers"
 
 const fontSans = Noto_Sans_Arabic({
   subsets: ["arabic"],
@@ -15,7 +16,9 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={fontSans.variable}>
       <body>
-        <DirectionProvider direction="rtl">{children}</DirectionProvider>
+        <Providers>
+          <DirectionProvider direction="rtl">{children}</DirectionProvider>
+        </Providers>
       </body>
     </html>
   )

@@ -1,36 +1,141 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Full-Stack Starter
 
-## Getting Started
+A modern full-stack Next.js application with MongoDB, authentication, API documentation, and CI/CD.
 
-First, run the development server:
+[![CI](https://github.com/your-username/your-repo/workflows/CI/badge.svg)](https://github.com/your-username/your-repo/actions/workflows/ci.yml)
+
+## 🚀 Features
+
+- ⚡ **Next.js 16** with App Router
+- 🗄️ **MongoDB** integration with Mongoose
+- 🔐 **NextAuth.js** authentication
+- 📚 **Swagger/OpenAPI** API documentation
+- 🎨 **Shadcn UI** components with Tailwind CSS
+- 🔄 **React Query** for data fetching
+- 📝 **Form validation** with React Hook Form + Zod
+- 🔗 **URL state management** with nuqs
+- ✅ **CI/CD** with GitHub Actions
+- 🧪 **TypeScript** for type safety
+
+## 📋 Prerequisites
+
+- Node.js 20+
+- pnpm 8+
+- MongoDB database (local or Atlas)
+
+## 🛠️ Getting Started
+
+### Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Install dependencies
+pnpm install
+
+# Copy environment variables
+cp .env.example .env.local
+
+# Update .env.local with your configuration
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a `.env.local` file with the following:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+MONGODB_URI=your_mongodb_connection_string
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=your_secret_key
+RESEND_API_KEY=your_resend_api_key (optional)
+UPSTASH_REDIS_REST_URL=your_redis_url (optional)
+UPSTASH_REDIS_REST_TOKEN=your_redis_token (optional)
+```
 
-## Learn More
+### Development
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# Start development server
+pnpm dev
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Run linting
+pnpm lint
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Type check
+pnpm type-check
 
-## Deploy on Vercel
+# Format code
+pnpm format
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Build for production
+pnpm build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) to see your application.
+
+## 📚 Documentation
+
+- [API Documentation](http://localhost:3000/api-docs) - Swagger UI
+- [CI/CD Setup](./CI_CD_SETUP.md) - CI/CD configuration guide
+- [Swagger Setup](./SWAGGER_SETUP.md) - API documentation guide
+
+## 🧪 Testing
+
+```bash
+# Run all CI checks locally
+pnpm ci
+
+# Run tests (when configured)
+pnpm test
+```
+
+## 🚢 Deployment
+
+The project includes GitHub Actions workflows for automated deployment:
+
+- **CI**: Runs on every push/PR (lint, type-check, build)
+- **CD**: Deploys to production on push to main branch
+
+See [CI_CD_SETUP.md](./CI_CD_SETUP.md) for detailed deployment configuration.
+
+## 📦 Project Structure
+
+```
+├── app/                    # Next.js app directory
+│   ├── api/               # API routes
+│   └── api-docs/          # Swagger UI
+├── components/            # React components
+├── hooks/                # Custom React hooks
+├── lib/                  # Utilities and configurations
+├── types/                # TypeScript types
+└── .github/              # GitHub Actions workflows
+```
+
+## 🔧 Available Scripts
+
+- `pnpm dev` - Start development server
+- `pnpm build` - Build for production
+- `pnpm start` - Start production server
+- `pnpm lint` - Run ESLint
+- `pnpm lint:fix` - Fix ESLint errors
+- `pnpm type-check` - Type check with TypeScript
+- `pnpm format` - Format code with Prettier
+- `pnpm format:check` - Check code formatting
+- `pnpm ci` - Run all CI checks
+
+## 📖 Learn More
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [MongoDB with Mongoose](https://mongoosejs.com/)
+- [NextAuth.js](https://next-auth.js.org/)
+- [Swagger/OpenAPI](https://swagger.io/)
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License.
