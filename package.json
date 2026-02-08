@@ -11,7 +11,16 @@
     "type-check": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "ci": "pnpm lint && pnpm type-check && pnpm format:check && pnpm build"
+    "ci": "pnpm lint && pnpm type-check && pnpm format:check && pnpm build",
+    "docker:build": "docker build -t nextjs-app:latest .",
+    "docker:build:dev": "docker build -f Dockerfile.dev -t nextjs-app:dev .",
+    "docker:run": "docker run -d --name nextjs-app -p 3000:3000 --env-file .env.local nextjs-app:latest",
+    "docker:dev": "docker-compose -f docker-compose.dev.yml up -d",
+    "docker:dev:down": "docker-compose -f docker-compose.dev.yml down",
+    "docker:prod": "docker-compose up -d",
+    "docker:prod:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f app",
+    "docker:clean": "docker system prune -a -f --volumes"
   },
   "dependencies": {
     "@base-ui/react": "^1.1.0",
