@@ -39,7 +39,7 @@
     "react-dom": "19.2.3",
     "react-error-boundary": "^6.1.0",
     "react-hook-form": "^7.71.1",
-    "resend": "^6.9.1",
+    "resend": "^6.9.2",
     "shadcn": "^3.8.4",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-react": "^5.31.0",
